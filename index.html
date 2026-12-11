@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#B3280F">
 <meta name="color-scheme" content="only light">
 <meta name="robots" content="noindex, nofollow">
-<title>Portfolio Dashboard</title>
+<title>GinerFX | Buy, Hold and Collect</title>
 <style>
   :root {
     --bg:#FFFFFF; --surface:#FFFFFF; --soft:#F7F2F0; --ink:#222222; --muted:#5E5A58; --line:#E6DFDC;
@@ -367,11 +367,32 @@ h2 { font-weight:700; letter-spacing:.03em; }
 .sbtn:focus-visible { outline:2px solid var(--yellow); outline-offset:2px; }
 @media (max-width:560px) { .snav { gap:2px; } .sbtn { padding:8px 12px; font-size:.74rem; letter-spacing:.03em; } }
 .snavwrap + .page, .snavwrap ~ .page { padding-top:16px; }
+.home-3 { display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); margin:0 0 20px; }
+.home-3 .fw-card { margin:0; }
 .uc { max-width:640px; margin:0 auto; }
 .uc-box { text-align:center; padding:34px 10px 30px; }
 .uc-dot { display:inline-block; width:46px; height:46px; border-radius:50%; background:var(--yellow); box-shadow:0 0 0 9px rgba(245,199,41,.25); margin-bottom:18px; }
 .uc-t { margin:0 0 4px; font-size:1.25rem; font-weight:700; color:var(--charcoal); }
 .uc-s { margin:0; color:var(--muted); }
+/* ---------- small yellow icons in card headings: <h3 data-i="name"> (inline SVG as a CSS background, no extra files) ---------- */
+.chead h3[data-i]::before { content:""; flex:0 0 22px; width:22px; height:22px; background-position:center; background-repeat:no-repeat; background-size:contain; }
+.chead h3[data-i="sprout"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5c729' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21v-8'/%3E%3Cpath d='M12 13c0-4 3-6 7-6 0 4-3 6-7 6z'/%3E%3Cpath d='M12 16c0-3-2.5-5-6-5 0 3 2.5 5 6 5z'/%3E%3C/svg%3E"); }
+.chead h3[data-i="bag"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5c729' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8h12l-1 12H7z'/%3E%3Cpath d='M9 8V6a3 3 0 0 1 6 0v2'/%3E%3C/svg%3E"); }
+.chead h3[data-i="shield"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5c729' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'/%3E%3C/svg%3E"); }
+.chead h3[data-i="shieldcheck"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5c729' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'/%3E%3Cpath d='M8.5 12l2.5 2.5 4.5-5'/%3E%3C/svg%3E"); }
+.chead h3[data-i="coins"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5c729' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='7' rx='7' ry='3'/%3E%3Cpath d='M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7'/%3E%3Cpath d='M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5'/%3E%3C/svg%3E"); }
+.chead h3[data-i="flow"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5c729' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 2l4 4-4 4'/%3E%3Cpath d='M3 11V9a3 3 0 0 1 3-3h15'/%3E%3Cpath d='M7 22l-4-4 4-4'/%3E%3Cpath d='M21 13v2a3 3 0 0 1-3 3H3'/%3E%3C/svg%3E"); }
+.chead h3[data-i="target"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5c729' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Ccircle cx='12' cy='12' r='1'/%3E%3C/svg%3E"); }
+.chead h3[data-i="book"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5c729' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5a2 2 0 0 1 2-2h13v14H6a2 2 0 0 0-2 2z'/%3E%3Cpath d='M4 19a2 2 0 0 0 2 2h13v-4'/%3E%3C/svg%3E"); }
+.chead h3[data-i="pie"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5c729' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 0 9 9h-9z'/%3E%3Cpath d='M15 3.5A9 9 0 0 1 20.5 9H15z'/%3E%3C/svg%3E"); }
+.chead h3[data-i="factory"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5c729' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21h18'/%3E%3Cpath d='M5 21V11l5 3v-3l5 3V5h4v16'/%3E%3C/svg%3E"); }
+.chead h3[data-i="check"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5c729' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12l3 3 5-6'/%3E%3C/svg%3E"); }
+.chead h3[data-i="cross"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5c729' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9 9l6 6'/%3E%3Cpath d='M15 9l-6 6'/%3E%3C/svg%3E"); }
+.chead h3[data-i="quote"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5c729' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3C/svg%3E"); }
+.chead h3[data-i="percent"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5c729' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 5L5 19'/%3E%3Ccircle cx='7' cy='7' r='2'/%3E%3Ccircle cx='17' cy='17' r='2'/%3E%3C/svg%3E"); }
+.chead h3[data-i="layers"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5c729' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l9 5-9 5-9-5z'/%3E%3Cpath d='M3 13l9 5 9-5'/%3E%3C/svg%3E"); }
+.chead h3[data-i="mail"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5c729' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18v12H3z'/%3E%3Cpath d='M3 7l9 6 9-6'/%3E%3C/svg%3E"); }
+.chead h3[data-i="gear"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5c729' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2'/%3E%3C/svg%3E"); }
 </style>
 </head>
 <body>
@@ -382,7 +403,7 @@ h2 { font-weight:700; letter-spacing:.03em; }
       <div class="brand2" aria-label="GinerFX">GINER<span>FX</span></div>
       <nav class="nav" aria-label="Sections">
         <button class="nbtn" data-top="home" aria-current="false">Home</button>
-        <button class="nbtn" data-top="about" aria-current="false">About</button>
+        <button class="nbtn" data-top="books" aria-current="false">Books</button>
         <button class="nbtn" data-top="framework" aria-current="false">Framework</button>
         <button class="nbtn" data-top="portfolio" aria-current="page">Portfolio</button>
         <button class="nbtn" data-top="service" aria-current="false">Service</button>
@@ -392,7 +413,7 @@ h2 { font-weight:700; letter-spacing:.03em; }
     <div class="hero2-body">
       <div class="hero2-text">
         <p class="hello" id="heroSection">Overview</p>
-        <h1>Portfolio Dashboard</h1>
+        <h1>Buy, Hold and Collect</h1>
       </div>
     </div>
   </div>
@@ -407,22 +428,42 @@ h2 { font-weight:700; letter-spacing:.03em; }
 </div>
 
 <main class="page" id="view-home" hidden>
-  <article class="card uc"><header class="chead"><h3>Home</h3></header>
-    <div class="cbody"><div class="uc-box"><span class="uc-dot" aria-hidden="true"></span><p class="uc-t">Under construction</p><p class="uc-s">This section is coming soon.</p></div></div></article>
+  <article class="card fw-card">
+    <header class="chead"><h3 data-i="sprout">Buy, Hold and Collect</h3><p class="meta"><span>A patient way to own businesses</span></p></header>
+    <div class="cbody">
+      <p class="fw-lead">Buy durable companies that own real productive assets, hold them for decades, and collect the dividends they pay, putting that income back to work. The portfolio is treated as a business to own and pass on, not as a savings account.</p>
+    </div>
+  </article>
+
+  <div class="home-3">
+    <article class="card fw-card">
+      <header class="chead"><h3 data-i="bag">Buy</h3><p class="meta"><span>Own real businesses</span></p></header>
+      <div class="cbody"><p class="fw-lead">Companies that control means of production or land, have paid dividends and pass the buy rules on yield, dividend growth and payout. Protecting the downside comes before chasing yield.</p></div>
+    </article>
+    <article class="card fw-card">
+      <header class="chead"><h3 data-i="shield">Hold</h3><p class="meta"><span>Patience is the strategy</span></p></header>
+      <div class="cbody"><p class="fw-lead">No trading on the mood of the day. A holding stays unless it stops controlling real assets, or its dividend growth or payout stay broken for some consecutive fiscal years.</p></div>
+    </article>
+    <article class="card fw-card">
+      <header class="chead"><h3 data-i="coins">Collect</h3><p class="meta"><span>Income that compounds</span></p></header>
+      <div class="cbody"><p class="fw-lead">Dividends flow into a cash buffer that pays for the lifestyle. Any excess income is reinvested, so the business grows from one generation to the next.</p></div>
+    </article>
+  </div>
+
 </main>
 
-<main class="page" id="view-about" hidden>
-  <article class="card uc"><header class="chead"><h3>About</h3></header>
+<main class="page" id="view-books" hidden>
+  <article class="card uc"><header class="chead"><h3 data-i="book">Books</h3></header>
     <div class="cbody"><div class="uc-box"><span class="uc-dot" aria-hidden="true"></span><p class="uc-t">Under construction</p><p class="uc-s">This section is coming soon.</p></div></div></article>
 </main>
 
 <main class="page" id="view-service" hidden>
-  <article class="card uc"><header class="chead"><h3>Service</h3></header>
+  <article class="card uc"><header class="chead"><h3 data-i="gear">Service</h3></header>
     <div class="cbody"><div class="uc-box"><span class="uc-dot" aria-hidden="true"></span><p class="uc-t">Under construction</p><p class="uc-s">This section is coming soon.</p></div></div></article>
 </main>
 
 <main class="page" id="view-contact" hidden>
-  <article class="card uc"><header class="chead"><h3>Contact us</h3></header>
+  <article class="card uc"><header class="chead"><h3 data-i="mail">Contact us</h3></header>
     <div class="cbody"><div class="uc-box"><span class="uc-dot" aria-hidden="true"></span><p class="uc-t">Under construction</p><p class="uc-s">This section is coming soon.</p></div></div></article>
 </main>
 
@@ -455,13 +496,13 @@ h2 { font-weight:700; letter-spacing:.03em; }
   </article>
 
   <article class="card" id="cardProfit">
-    <header class="chead"><h3>Profitability</h3><p class="meta"><span>Margins as % of revenue</span></p></header>
+    <header class="chead"><h3 data-i="percent">Profitability</h3><p class="meta"><span>Margins as % of revenue</span></p></header>
     <div class="cbody"><div class="main"><div class="metrics" id="mProfit"></div><div class="lc" id="lcProfit"><div class="tip"></div><div class="plot"></div></div></div></div>
     <footer class="cfoot">Revenue is the base for all three margins. Gross and operating margins use the company&rsquo;s own <b>adjusted (non-GAAP)</b> figures: LIGHT &ldquo;adjusted gross margin&rdquo; and adjusted income from operations, BATS &ldquo;adjusted profit from operations&rdquo;, PFE adjusted cost of sales and SI&amp;A from the 10-K (PFE adjusted operating income is derived, †). BATS publishes no adjusted gross profit, so its gross margin is a labelled proxy. Net margin is reported profit attributable to shareholders. REITs and property companies: gross profit is the company&rsquo;s own line (CTP) or a labelled <b>proxy</b> = total revenues &minus; direct property costs (WPC); operating income is revenue &minus; total operating expenses (WPC, with impairments and merger costs added back for the adjusted line) or the company&rsquo;s &ldquo;operating profit excl. valuation result&rdquo; (CTP). The base is total revenues, which is wider than the reference portal&rsquo;s &ldquo;Revenues&rdquo; line, so margins read lower than on the portal.</footer>
   </article>
 
   <article class="card" id="cardSafety">
-    <header class="chead"><h3>Dividend safety</h3><p class="meta"><span id="safeSub">Payout ratio on free cash flow &amp; dividend growth</span></p></header>
+    <header class="chead"><h3 data-i="shieldcheck">Dividend safety</h3><p class="meta"><span id="safeSub">Payout ratio on free cash flow &amp; dividend growth</span></p></header>
     <div class="cbody">
       <div class="main"><div class="metrics" id="mSafety"></div><div class="stack"><div class="lc" id="lcSafety"><p class="ct" id="safeCt">Payout ratio on free cash flow</p><div class="tip"></div><div class="plot"></div></div><div class="lc" id="lcGrowth"><p class="ct">Dividend growth, year on year</p><div class="tip"></div><div class="plot"></div></div></div></div>
       <div class="tiles" id="tiles"></div>
@@ -510,7 +551,7 @@ h2 { font-weight:700; letter-spacing:.03em; }
   <div class="calbar"><h2>Framework</h2></div>
 
   <article class="card fw-card">
-    <header class="chead"><h3>How the money flows</h3><p class="meta"><span>Income, buffer, portfolio and hedge</span></p></header>
+    <header class="chead"><h3 data-i="flow">How the money flows</h3><p class="meta"><span>Income, buffer, portfolio and hedge</span></p></header>
     <div class="cbody">
       <svg class="fw-flow fw-wide" viewBox="0 0 960 400" role="img" aria-labelledby="flowT flowD">
         <title id="flowT">Money flow diagram</title>
@@ -575,11 +616,11 @@ h2 { font-weight:700; letter-spacing:.03em; }
 
   <div class="fw-grid">
     <article class="card fw-card">
-      <header class="chead"><h3>Objective</h3><p class="meta"><span>A business, not a savings account</span></p></header>
+      <header class="chead"><h3 data-i="target">Objective</h3><p class="meta"><span>A business, not a savings account</span></p></header>
       <div class="cbody"><p class="fw-lead">Every excess income is reinvested into a compounding, multi-generational enterprise: the portfolio is treated as a business, not a savings account.</p></div>
     </article>
     <article class="card fw-card">
-      <header class="chead"><h3>Core philosophy</h3><p class="meta"><span>Three lenses</span></p></header>
+      <header class="chead"><h3 data-i="book">Core philosophy</h3><p class="meta"><span>Three lenses</span></p></header>
       <div class="cbody">
         <ul class="fw-lens">
           <li><b>Sound money and real assets</b><span>Saifedean Ammous, Lyn Alden, Jeff Booth</span></li>
@@ -592,7 +633,7 @@ h2 { font-weight:700; letter-spacing:.03em; }
 
   <div class="fw-grid">
     <article class="card fw-card">
-      <header class="chead"><h3>Portfolio identity</h3><p class="meta"><span>What the portfolio is made of</span></p></header>
+      <header class="chead"><h3 data-i="pie">Portfolio identity</h3><p class="meta"><span>What the portfolio is made of</span></p></header>
       <div class="cbody">
         <ul class="fw-pills">
           <li>Max 20 holdings, sector-balanced</li>
@@ -603,14 +644,14 @@ h2 { font-weight:700; letter-spacing:.03em; }
       </div>
     </article>
     <article class="card fw-card">
-      <header class="chead"><h3>Core rule: means of production</h3><p class="meta"><span>Real assets first</span></p></header>
+      <header class="chead"><h3 data-i="factory">Core rule: means of production</h3><p class="meta"><span>Real assets first</span></p></header>
       <div class="cbody"><p class="fw-lead">Holdings must control means of production or land. Pure human-capital or service businesses are a last resort, at most 2 to 3 holdings.</p></div>
     </article>
   </div>
 
   <div class="fw-grid">
     <article class="card fw-card">
-      <header class="chead"><h3>Buy rules</h3><p class="meta"><span>Recommended</span></p></header>
+      <header class="chead"><h3 data-i="check">Buy rules</h3><p class="meta"><span>Recommended</span></p></header>
       <div class="cbody">
         <ol class="fw-rules">
           <li><b>10+ years</b> of consistent dividends paid, in EUR, USD or GBP.</li>
@@ -622,7 +663,7 @@ h2 { font-weight:700; letter-spacing:.03em; }
       </div>
     </article>
     <article class="card fw-card">
-      <header class="chead"><h3>Sell rules</h3><p class="meta"><span>Triggers</span></p></header>
+      <header class="chead"><h3 data-i="cross">Sell rules</h3><p class="meta"><span>Triggers</span></p></header>
       <div class="cbody">
         <ol class="fw-rules fw-sell">
           <li><b>Fails the core rule</b> (no longer controls real productive assets).</li>
@@ -633,7 +674,7 @@ h2 { font-weight:700; letter-spacing:.03em; }
   </div>
 
   <article class="card fw-card">
-    <header class="chead"><h3>Guiding principles</h3></header>
+    <header class="chead"><h3 data-i="quote">Guiding principles</h3></header>
     <div class="cbody">
       <ul class="fw-quotes">
         <li><q>Your profit is made when you buy, not when you sell.</q><span>Robert Kiyosaki</span></li>
@@ -887,7 +928,7 @@ const DATA = {"built": "2026-12-11", "companies": {"PFE": {"title": "PFE — Pfi
     const shown = MINI.filter(m => state.on[m.id]).map(m => {   // append all cards first so widths are measured after the grid lays out
       const card = document.createElement('article'); card.className = 'card';
       const g = cagr(S, m.id);
-      card.innerHTML = `<header class="chead"><h3>${m.label}</h3><p class="meta"><span>${m.sub}</span>${g && g.p !== null ? `<span>CAGR ${g.n}Y ${pct(g.p)}</span>` : ''}</p></header><div class="cbody"></div>`;
+      card.innerHTML = `<header class="chead"><h3 data-i="${m.id === 'dps_declared' ? 'coins' : 'layers'}">${m.label}</h3><p class="meta"><span>${m.sub}</span>${g && g.p !== null ? `<span>CAGR ${g.n}Y ${pct(g.p)}</span>` : ''}</p></header><div class="cbody"></div>`;
       box.appendChild(card);
       return {m, card};
     });
@@ -1253,11 +1294,11 @@ const DATA = {"built": "2026-12-11", "companies": {"PFE": {"title": "PFE — Pfi
   }
   document.querySelectorAll('#view-overview .pbtn').forEach(b => b.addEventListener('click', () => { ovState.n = +b.dataset.n; renderOverview(); }));
   // Top menu -> view. Portfolio is a group (Overview / Positions / Calendar, chosen with the sub-menu); the other items are single views.
-  const VIEWS = ['home', 'about', 'framework', 'overview', 'positions', 'calendar', 'service', 'contact'];
-  const TOP = {home:'home', about:'about', framework:'framework', overview:'portfolio', positions:'portfolio', calendar:'portfolio', service:'service', contact:'contact'};
-  const TITLE = {home:'Home', about:'About', framework:'Framework', overview:'Portfolio', positions:'Portfolio', calendar:'Portfolio', service:'Service', contact:'Contact us'};
+  const VIEWS = ['home', 'books', 'framework', 'overview', 'positions', 'calendar', 'service', 'contact'];
+  const TOP = {home:'home', books:'books', framework:'framework', overview:'portfolio', positions:'portfolio', calendar:'portfolio', service:'service', contact:'contact'};
+  const TITLE = {home:'Home', books:'Books', framework:'Framework', overview:'Portfolio', positions:'Portfolio', calendar:'Portfolio', service:'Service', contact:'Contact us'};
   const SUB = {overview:'Overview', positions:'Positions', calendar:'Calendar'};
-  const DEFAULT = 'overview';   // landing view while Home is under construction (change to 'home' once Home is built)
+  const DEFAULT = 'home';   // landing view (Home); use 'overview' to open straight on the dashboard
   function show(v) {   // simple hash routing; Positions needs a re-render when it becomes visible again (charts measure their width)
     if (v === 'portfolio') v = 'overview';
     if (!VIEWS.includes(v)) v = DEFAULT;
