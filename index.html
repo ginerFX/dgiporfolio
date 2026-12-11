@@ -355,6 +355,23 @@ h2 { font-weight:700; letter-spacing:.03em; }
 .fw-quotes q { display:block; font-weight:500; color:var(--ink); line-height:1.5; }
 .fw-quotes q::before, .fw-quotes q::after { color:var(--yellow); font-weight:700; }
 .fw-quotes span { display:block; margin-top:8px; font-size:.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
+
+/* ---------- top menu (Home / About / Framework / Portfolio / Service / Contact us) and the Portfolio sub-menu ---------- */
+.hero2 .nbtn { padding:8px 14px; }
+@media (max-width:760px) { .hero2 .nbtn { padding:7px 11px; font-size:.78rem; letter-spacing:.04em; } .hero2 .nav { gap:2px 4px; } }
+.snavwrap { max-width:1120px; margin:0 auto; padding:22px 16px 0; }
+.snav { display:inline-flex; flex-wrap:wrap; gap:6px; padding:5px; background:var(--soft); border-radius:40px; }
+.sbtn { font:inherit; font-family:var(--sans); font-size:.82rem; font-weight:500; letter-spacing:.05em; text-transform:uppercase; cursor:pointer; border:0; background:transparent; color:var(--charcoal); padding:8px 20px; border-radius:30px; }
+.sbtn:hover { color:#000; background:#fff; }
+.sbtn[aria-current="page"] { background:var(--charcoal); color:#fff; box-shadow:inset 0 -3px 0 var(--yellow); }
+.sbtn:focus-visible { outline:2px solid var(--yellow); outline-offset:2px; }
+@media (max-width:560px) { .snav { gap:2px; } .sbtn { padding:8px 12px; font-size:.74rem; letter-spacing:.03em; } }
+.snavwrap + .page, .snavwrap ~ .page { padding-top:16px; }
+.uc { max-width:640px; margin:0 auto; }
+.uc-box { text-align:center; padding:34px 10px 30px; }
+.uc-dot { display:inline-block; width:46px; height:46px; border-radius:50%; background:var(--yellow); box-shadow:0 0 0 9px rgba(245,199,41,.25); margin-bottom:18px; }
+.uc-t { margin:0 0 4px; font-size:1.25rem; font-weight:700; color:var(--charcoal); }
+.uc-s { margin:0; color:var(--muted); }
 </style>
 </head>
 <body>
@@ -364,10 +381,12 @@ h2 { font-weight:700; letter-spacing:.03em; }
     <div class="hero2-top">
       <div class="brand2" aria-label="GinerFX">GINER<span>FX</span></div>
       <nav class="nav" aria-label="Sections">
-        <button class="nbtn" data-v="overview" aria-current="page">Overview</button>
-        <button class="nbtn" data-v="positions" aria-current="false">Positions</button>
-        <button class="nbtn" data-v="calendar" aria-current="false">Calendar</button>
-        <button class="nbtn" data-v="framework" aria-current="false">Framework</button>
+        <button class="nbtn" data-top="home" aria-current="false">Home</button>
+        <button class="nbtn" data-top="about" aria-current="false">About</button>
+        <button class="nbtn" data-top="framework" aria-current="false">Framework</button>
+        <button class="nbtn" data-top="portfolio" aria-current="page">Portfolio</button>
+        <button class="nbtn" data-top="service" aria-current="false">Service</button>
+        <button class="nbtn" data-top="contact" aria-current="false">Contact us</button>
       </nav>
     </div>
     <div class="hero2-body">
@@ -378,6 +397,34 @@ h2 { font-weight:700; letter-spacing:.03em; }
     </div>
   </div>
 </header>
+
+<div class="snavwrap" id="snav" hidden>
+  <div class="snav" role="group" aria-label="Portfolio sections">
+    <button class="sbtn" data-v="overview" aria-current="page">Overview</button>
+    <button class="sbtn" data-v="positions" aria-current="false">Positions</button>
+    <button class="sbtn" data-v="calendar" aria-current="false">Calendar</button>
+  </div>
+</div>
+
+<main class="page" id="view-home" hidden>
+  <article class="card uc"><header class="chead"><h3>Home</h3></header>
+    <div class="cbody"><div class="uc-box"><span class="uc-dot" aria-hidden="true"></span><p class="uc-t">Under construction</p><p class="uc-s">This section is coming soon.</p></div></div></article>
+</main>
+
+<main class="page" id="view-about" hidden>
+  <article class="card uc"><header class="chead"><h3>About</h3></header>
+    <div class="cbody"><div class="uc-box"><span class="uc-dot" aria-hidden="true"></span><p class="uc-t">Under construction</p><p class="uc-s">This section is coming soon.</p></div></div></article>
+</main>
+
+<main class="page" id="view-service" hidden>
+  <article class="card uc"><header class="chead"><h3>Service</h3></header>
+    <div class="cbody"><div class="uc-box"><span class="uc-dot" aria-hidden="true"></span><p class="uc-t">Under construction</p><p class="uc-s">This section is coming soon.</p></div></div></article>
+</main>
+
+<main class="page" id="view-contact" hidden>
+  <article class="card uc"><header class="chead"><h3>Contact us</h3></header>
+    <div class="cbody"><div class="uc-box"><span class="uc-dot" aria-hidden="true"></span><p class="uc-t">Under construction</p><p class="uc-s">This section is coming soon.</p></div></div></article>
+</main>
 
 <main class="page" id="view-positions" hidden>
   <div class="toolbar">
@@ -1205,11 +1252,20 @@ const DATA = {"built": "2026-12-11", "companies": {"PFE": {"title": "PFE — Pfi
     $('#ovleg').innerHTML = '<span class="scale">Unfavourable <i></i> Favourable</span><span>Colour strength is relative to each column (net debt and share count: lower is favourable). <b>n/m</b> = start or end value not positive.</span><span>Click a column to sort, a row to open the company.</span>';
   }
   document.querySelectorAll('#view-overview .pbtn').forEach(b => b.addEventListener('click', () => { ovState.n = +b.dataset.n; renderOverview(); }));
-  const VIEWS = ['overview', 'positions', 'calendar', 'framework'];   // button order; Overview is the default view
+  // Top menu -> view. Portfolio is a group (Overview / Positions / Calendar, chosen with the sub-menu); the other items are single views.
+  const VIEWS = ['home', 'about', 'framework', 'overview', 'positions', 'calendar', 'service', 'contact'];
+  const TOP = {home:'home', about:'about', framework:'framework', overview:'portfolio', positions:'portfolio', calendar:'portfolio', service:'service', contact:'contact'};
+  const TITLE = {home:'Home', about:'About', framework:'Framework', overview:'Portfolio', positions:'Portfolio', calendar:'Portfolio', service:'Service', contact:'Contact us'};
+  const SUB = {overview:'Overview', positions:'Positions', calendar:'Calendar'};
+  const DEFAULT = 'overview';   // landing view while Home is under construction (change to 'home' once Home is built)
   function show(v) {   // simple hash routing; Positions needs a re-render when it becomes visible again (charts measure their width)
-    if (!VIEWS.includes(v)) v = 'overview';
+    if (v === 'portfolio') v = 'overview';
+    if (!VIEWS.includes(v)) v = DEFAULT;
     VIEWS.forEach(x => { $('#view-' + x).hidden = x !== v; });
-    document.querySelectorAll('.nbtn').forEach(b => b.setAttribute('aria-current', b.dataset.v === v ? 'page' : 'false'));
+    document.querySelectorAll('.nbtn').forEach(b => b.setAttribute('aria-current', b.dataset.top === TOP[v] ? 'page' : 'false'));
+    document.querySelectorAll('.sbtn').forEach(b => b.setAttribute('aria-current', b.dataset.v === v ? 'page' : 'false'));
+    $('#snav').hidden = TOP[v] !== 'portfolio';
+    $('#heroSection').textContent = TOP[v] === 'portfolio' ? 'Portfolio \u00b7 ' + SUB[v] : TITLE[v];
     try {
       if (v === 'positions') refresh();
       if (v === 'calendar') renderCalendar();
@@ -1218,19 +1274,10 @@ const DATA = {"built": "2026-12-11", "companies": {"PFE": {"title": "PFE — Pfi
   }
   // The buttons switch the section directly (works in any viewer); the address (#positions ...) is updated when the browser allows it, so links and the back button still work.
   function go(v) { show(v); try { history.replaceState(null, '', '#' + v); } catch (e) { try { location.hash = v; } catch (e2) { /* address cannot be changed here: the section is already shown */ } } }
-  document.querySelectorAll('.nbtn').forEach(b => b.addEventListener('click', () => go(b.dataset.v)));
+  document.querySelectorAll('.nbtn').forEach(b => b.addEventListener('click', () => go(b.dataset.top)));
+  document.querySelectorAll('.sbtn').forEach(b => b.addEventListener('click', () => go(b.dataset.v)));
   window.addEventListener('hashchange', () => show(location.hash.slice(1)));
   renderTabs(); show(location.hash.slice(1));
-})();
-</script>
-<script>
-/* Design 2 extras: the hero shows the current section name (no change to the page logic) */
-(function () {
-  const nav = document.querySelector('.hero2 .nav'), sec = document.getElementById('heroSection');
-  if (!nav || !sec) return;
-  const upd = () => { const b = nav.querySelector('[aria-current="page"]'); if (b) sec.textContent = b.textContent.trim(); };
-  new MutationObserver(upd).observe(nav, {attributes: true, subtree: true, attributeFilter: ['aria-current']});
-  upd();
 })();
 </script>
 </body>
